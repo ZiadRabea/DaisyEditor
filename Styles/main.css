@@ -1,0 +1,53 @@
+html, body { height: 100%; margin: 0; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; -webkit-font-smoothing:antialiased; }
+#header { height: 52px; }
+#container { display:flex; flex-direction:column; height: calc(100% - 52px); min-height: 0; }
+
+#editorPanels { display:flex; flex:1; gap:8px; padding:8px; min-height:0; }
+.editor-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0f1724;
+  min-height: 0;
+  border: 1px solid rgba(255,255,255,0.03);
+}
+.tab-bar { display:flex; background:#0b1220; }
+.tab { flex:1; padding:8px 12px; font-weight:600; text-align:center; cursor:pointer; user-select:none; color:#cbd5e1; }
+.tab.active { background:#2563eb; color:#fff; }
+
+.editor { display:flex; flex-direction:column; min-height:0; height:100%; position:relative; }
+.monaco-host { flex:1; min-height:0; height:100%; width:100%; }
+
+.editor textarea { position: absolute; left: -9999px; width:1px; height:1px; opacity:0; pointer-events:none; }
+
+#preview { height: 40%; border-top: 2px solid #1f2a37; background: white; min-height:0; }
+
+.monaco-editor, .monaco-editor .overflow-guard { height: 100% !important; width: 100% !important; }
+
+@media (max-width: 640px) {
+
+  #editorPanels { display:block; padding:0; height: calc(100% - 56px); } 
+
+  .editor-wrapper { display: none; width:100%; height: calc(100% - 56px); margin: 8px; border-radius: 12px; overflow: hidden; }
+
+  .editor-wrapper.mobile-active { display:flex; margin: 8px; height: calc(100% - 56px); border-radius: 12px; }
+  .monaco-host { height: 100% !important; min-height: 0; }
+
+
+  #preview { display: none; height: auto; border-top: none; }
+  #preview.mobile-active { display: block; width: calc(100% - 16px); margin: 8px; height: calc(100% - 56px); border-radius: 12px; overflow: hidden; }
+
+
+  #mobileNav { display:flex; align-items:center; justify-content:space-around; height:56px; background: linear-gradient(180deg, rgba(10,13,18,0.7), rgba(6,8,11,0.85)); border-top: 1px solid rgba(255,255,255,0.04); backdrop-filter: blur(6px); }
+  .nav-btn { flex:1; text-align:center; padding:6px 0; color:#cbd5e1; font-size:12px; cursor:pointer; user-select:none; }
+  .nav-btn.active { color: white; }
+  .nav-btn svg { display:block; margin:0 auto 4px; height:20px; width:20px; opacity:0.95; }
+
+  #preview.mobile-active { background: #fff; border: 1px solid rgba(0,0,0,0.06); }
+}
+
+
+header h1 { letter-spacing: -0.2px; }
+#header .btn { padding:6px 10px; border-radius:8px; }

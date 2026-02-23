@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Daisy Editor</title>
+  <link rel="stylesheet" href="Styles/main.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    (function() {
+      const MONACO_BASE = 'https://cdn.jsdelivr.net/npm/monaco-editor/min/';
+      window.MonacoEnvironment = {
+        getWorkerUrl: function(workerId, label) {
+          const workerMain = MONACO_BASE + 'vs/base/worker/workerMain.js';
+          const workerSource = `
+            self.MonacoEnvironment = { baseUrl: '${MONACO_BASE}' };
+            importScripts('${workerMain}');
+          `;
+          return 'data:text/javascript;charset=utf-8,' + encodeURIComponent(workerSource);
+        }
+      };
+      window.__MONACO_BASE__ = MONACO_BASE;
+    })();
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/monaco-editor/min/vs/loader.js"></script>
+</head>
+<body class="bg-gray-900 text-gray-100">
+
+  <header id="header" class="flex justify-between items-center px-4 bg-gray-800">
+    <h1 class="text-lg font-bold">Daisy Editor Pro</h1>
+    <div class="flex gap-2">
+      <input id="runBtn" type="hidden" class="px-3 py-1 bg-indigo-600 rounded hover:bg-indigo-500">
+      <button id="resetBtn" class="px-3 py-1 bg-red-600 rounded hover:bg-red-500">Reset</button>
+      <button id="downloadBtn" class="px-3 py-1 bg-green-600 rounded hover:bg-green-500">Download</button>
+    </div>
+  </header>
+
+  <div id="container">
+    <div id="editorPanels">
+
+      <div class="editor-wrapper" data-panel="html" id="htmlWrapper">
+        <div class="tab-bar"><div class="tab active" id="htmlTab">HTML</div></div>
+        <div class="editor" id="htmlEditorArea">
+          <div class="monaco-host" id="htmlMonaco"></div>
+          <textarea id="htmlTextarea">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+	&lt;head&gt;
+		&lt;meta charset="UTF-8"&gt;
+		&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+		&lt;title&gt;Document Title&lt;/title&gt;
+		&lt;link rel="stylesheet" href="style.css"/&gt;
+	&lt;/head&gt;
+	&lt;body&gt;
+		&lt;h1&gt;Hello World&lt;/h1&gt;
+		&lt;script src="script.js"&gt;&lt;/script&gt;
+	&lt;/body&gt;
+&lt;/html&gt;
+</textarea>
+        </div>
+      </div>
+
+      <div class="editor-wrapper" data-panel="css" id="cssWrapper">
+        <div class="tab-bar"><div class="tab active" id="cssTab">CSS</div></div>
+        <div class="editor" id="cssEditorArea">
+          <div class="monaco-host" id="cssMonaco"></div>
+          <textarea id="cssTextarea">body { background-color: #0f1724; color: #e6edf3; }</textarea>
+        </div>
+      </div>
+
+      <div class="editor-wrapper" data-panel="js" id="jsWrapper">
+        <div class="tab-bar"><div class="tab active" id="jsTab">JS</div></div>
+        <div class="editor" id="jsEditorArea">
+          <div class="monaco-host" id="jsMonaco"></div>
+          <textarea id="jsTextarea">console.log("Hello from JS!");</textarea>
+        </div>
+      </div>
+
+    </div>
+
+    <iframe id="preview" class="w-full"></iframe>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav id="mobileNav" style="display:none;">
+      <div class="nav-btn" data-target="html" title="HTML" id="navHtml">
+        <!-- HTML icon -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4l1.5 17L12 22l7.5-1L21 4z"/><path d="M8.5 8h7M7 12h10M8 16h8"/></svg>
+        <div>HTML</div>
+      </div>
+      <div class="nav-btn" data-target="css" title="CSS" id="navCss">
+        <!-- CSS icon -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18l-1.6 18L12 21 4.6 21 3 3z"/><path d="M7 7h10M7.5 12.5h9M8 16h8"/></svg>
+        <div>CSS</div>
+      </div>
+      <div class="nav-btn" data-target="js" title="JS" id="navJs">
+        <!-- JS icon -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M9 9h2l-1 6M15 9c-1.5 0-2.5.8-2.5 2 0 2 2.5 1.8 2.5 4"/></svg>
+        <div>JS</div>
+      </div>
+      <div class="nav-btn" data-target="preview" title="Preview" id="navPreview">
+        <!-- Preview icon -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        <div>Preview</div>
+      </div>
+    </nav>
+
+  </div>
+
+  <script src="Scripts/script.js"></script>
+</body>
+</html>
