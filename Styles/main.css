@@ -28,7 +28,7 @@ html, body { height: 100%; margin: 0; font-family: Inter, system-ui, -apple-syst
 
 @media (max-width: 640px) {
 
-  #editorPanels { display:block; padding:0; height: calc(100% - 56px); } 
+  #editorPanels { display:block; padding:0; height: calc(100% - 56px); width: 95%; } 
 
   .editor-wrapper { display: none; width:100%; height: calc(100% - 56px); margin: 8px; border-radius: 12px; overflow: hidden; }
 
